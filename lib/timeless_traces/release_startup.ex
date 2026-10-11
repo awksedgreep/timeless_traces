@@ -322,10 +322,6 @@ defmodule TimelessTraces.ReleaseStartup do
                    error: "cannot validate #{role} traces database: #{inspect(reason)}",
                    path: path
                  }}
-
-              other ->
-                {:state, :corruption,
-                 %{error: "invalid #{role} traces database: #{inspect(other)}", path: path}}
             end
           after
             Exqlite.Sqlite3.close(conn)
