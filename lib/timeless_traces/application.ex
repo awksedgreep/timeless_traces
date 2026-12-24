@@ -59,12 +59,18 @@ defmodule TimelessTraces.Application do
   defp libsql_children do
     TimelessTraces.StorageEngine.put_engine(:libsql)
 
+    # Shared gauges/counters backing health and the HTTP admission boundary;
+    # they stay zero without the legacy buffer shards and are still used by
+    # the libSQL HTTP server.
+    TimelessTraces.IngestPressure.install(TimelessTraces.BufferShard.count())
+    TimelessTraces.DataPlaneStats.install()
+
     [
       {Registry, keys: :duplicate, name: TimelessTraces.Registry},
       {Registry, keys: :unique, name: TimelessTraces.ProcessRegistry},
       {TimelessTraces.Subscriber, []},
       {TimelessTraces.LibsqlEngine, []}
-    ]
+    ] ++ http_child()
   end
 
   defp http_child do

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Start the configured `TimelessTraces.HTTP` server under `engine: :libsql`
+  as well, and install the ingest-pressure/data-plane gauges it reports so
+  `/health` works on libSQL stores.
+
+## Unreleased
+
 - Fix `TimelessTraces.Exporter.normalize_resource/1` for OpenTelemetry 1.7,
   where `:otel_resource.attributes/1` returns an `otel_attributes` record
   (`{:attributes, ...}`) instead of a map or list. Spans exported through the
