@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fix `TimelessTraces.Exporter.normalize_resource/1` for OpenTelemetry 1.7,
+  where `:otel_resource.attributes/1` returns an `otel_attributes` record
+  (`{:attributes, ...}`) instead of a map or list. Spans exported through the
+  SDK previously lost their resource attributes (such as `service.name`);
+
 This changelog starts at 1.4.5; earlier releases are recorded by git
 tags and `bench/results/*.md` session documents.
 

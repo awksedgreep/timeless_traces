@@ -128,21 +128,39 @@ defmodule TimelessTraces.Exporter do
   defp normalize_links(_), do: []
 
   defp normalize_resource(resource) do
-    try do
-      case :otel_resource.attributes(resource) do
-        attrs when is_map(attrs) ->
-          Map.new(attrs, fn {k, v} -> {to_string(k), to_string(v)} end)
+    attrs =
+      try do
+        case resource do
+          {:attributes, _, _, _, attrs} when is_map(attrs) ->
+            attrs
 
-        attrs when is_list(attrs) ->
-          Map.new(attrs, fn {k, v} -> {to_string(k), to_string(v)} end)
+          _ ->
+            case :otel_resource.attributes(resource) do
+              # opentelemetry >= 1.7 returns an otel_attributes record here
+              {:attributes, _, _, _, attrs} when is_map(attrs) ->
+                attrs
 
-        _ ->
-          %{}
+              attrs when is_map(attrs) ->
+                attrs
+
+              attrs when is_list(attrs) ->
+                Map.new(attrs)
+
+              _ ->
+                %{}
+            end
+        end
+      rescue
+        _ -> %{}
       end
-    rescue
-      _ -> %{}
-    end
+
+    Map.new(attrs, fn {k, v} -> {to_string(k), stringify_value(v)} end)
   end
+
+  defp stringify_value(v) when is_binary(v), do: v
+  defp stringify_value(v) when is_atom(v), do: Atom.to_string(v)
+  defp stringify_value(v) when is_number(v), do: to_string(v)
+  defp stringify_value(v), do: inspect(v)
 
   defp normalize_scope({:instrumentation_scope, name, version, _schema_url, _attributes}) do
     %{
