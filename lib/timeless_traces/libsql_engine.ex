@@ -1,6 +1,6 @@
 defmodule TimelessTraces.LibsqlEngine do
   @moduledoc """
-  In-process storage engine over the timeless-libsql `timeless_traces`
+  In-process storage engine over the timeless-sqlite `timeless_traces`
   virtual table — the traces instance of the port pattern proven in
   timeless_logs (`timeless_logs/notes/libsql_engine_port_plan_2026-08-09.md`).
 

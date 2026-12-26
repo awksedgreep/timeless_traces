@@ -5,14 +5,14 @@ Status: Sessions 0–7 complete on `poc/rust-telemetry-data-plane`; release prom
 
 The cross-signal default-replacement work, including automatic crash-safe
 legacy migration and every release-readiness item below, is now governed by
-`timeless-libsql/docs/2026-08-02_rust_telemetry_data_plane_release_plan.md`.
+`timeless-sqlite/docs/2026-08-02_rust_telemetry_data_plane_release_plan.md`.
 This document remains the immutable traces POC contract and evidence record.
 
 This POC tests the same process boundary that succeeded for logs and metrics:
 Rust owns the telemetry HTTP/data plane, while Elixir/Phoenix owns product
 state, sessions, dashboards, and cluster administration. It does **not** build
 a new traces storage engine. The existing `timeless_traces` virtual table in
-`timeless-libsql` remains the only candidate storage/query engine.
+`timeless-sqlite` remains the only candidate storage/query engine.
 
 The POC is traces-specific. It will be named `timeless-traces-api`; a unified
 three-signal daemon is a decision for after all three signal implementations
@@ -32,7 +32,7 @@ OTel SDK / Collector / VictoriaTraces clients       Jaeger UI
                     cancellation, API telemetry
                                      |
                                      v
-                    public timeless-libsql surfaces
+                    public timeless-sqlite surfaces
                                      |
                                      v
                           traces.db (one owner)
@@ -67,7 +67,7 @@ the same change.
    boundaries.
 4. **Fix the lowest reusable layer.** Writer fairness, stable query snapshots,
    bounded ordered reads, scalar reductions, trace lookup, compaction policy,
-   and storage telemetry belong in `timeless-core`/`timeless-libsql` whenever
+   and storage telemetry belong in `timeless-core`/`timeless-sqlite` whenever
    direct SQLite/libSQL users benefit.
 5. **Measure protected time and total memory.** Logs showed that releasing a
    writer guard can fix throughput while whole-result materialization still
@@ -284,7 +284,7 @@ lost span fields. Results are recorded in
 
 Exit criterion: satisfied. One hundred percent of the Session 0 rich fixture
 survives direct SQLite/libSQL ingest and cold reopen, with backward
-compatibility and no server code, in `timeless-libsql` commits `368e204` and
+compatibility and no server code, in `timeless-sqlite` commits `368e204` and
 `2176321`. Results, including direct v0/v1 storage, ingest, query tails, HWM,
 compatibility, and crash evidence, are recorded in
 `bench/results/2026-08-02_traces_api_session1.md`.
@@ -471,7 +471,7 @@ only remaining release work. Release scope matters.
 
 ### Extension improvements
 
-Reusable `timeless-core`/`timeless-libsql` fixes from the logs and metrics POCs
+Reusable `timeless-core`/`timeless-sqlite` fixes from the logs and metrics POCs
 can ship independently of the daemons. They already run the workspace,
 SQL/CLI, randomized oracle, transaction/savepoint, and kill-9 crash suites.
 They still need the normal version/changelog/artifact release process, but do

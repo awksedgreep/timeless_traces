@@ -23,8 +23,8 @@ Embedded OpenTelemetry span storage and compression for Elixir applications.
 TimelessTraces receives spans directly from the OpenTelemetry Erlang SDK (no HTTP, no protobuf), compresses them with two-tier raw/OpenZL block storage (~10x compression), and indexes them in ETS for lock-free trace-level and span-level queries. The trace index stores packed binary trace IDs on disk to keep the index compact while remaining backward-compatible with legacy text rows. Zero external infrastructure required.
 
 Part of the embedded observability stack:
-- [timeless_metrics](https://github.com/awksedgreep/timeless_metrics) - numeric time series compression
-- [timeless_logs](https://github.com/awksedgreep/timeless_logs) - log ingestion/compression/indexing
+- [timeless_metrics](https://github.com/TimelessMetrics/timeless_metrics) - numeric time series compression
+- [timeless_logs](https://github.com/TimelessMetrics/timeless_logs) - log ingestion/compression/indexing
 - **timeless_traces** - OTel span storage/compression (this library)
 
 ## Documentation

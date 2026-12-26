@@ -113,7 +113,7 @@ end
 
 ### With TimelessMetrics
 
-If you're also running [TimelessMetrics](https://github.com/awksedgreep/timeless_metrics), you can write telemetry events as metrics:
+If you're also running [TimelessMetrics](https://github.com/TimelessMetrics/timeless_metrics), you can write telemetry events as metrics:
 
 ```elixir
 :telemetry.attach(
@@ -129,4 +129,4 @@ If you're also running [TimelessMetrics](https://github.com/awksedgreep/timeless
 
 ### With TimelessLogs
 
-If you're also running [TimelessLogs](https://github.com/awksedgreep/timeless_logs), telemetry events are automatically captured via `Logger` calls.
+If you're also running [TimelessLogs](https://github.com/TimelessMetrics/timeless_logs), telemetry events are automatically captured via `Logger` calls.

@@ -21,7 +21,7 @@ extension loaded, which connects the virtual table and so opens the engine,
 and `stats/2` then ran the whole detection again. The pragma now runs
 before the extension is loaded, and `stats/2` skips it: the same pages are
 checked, once. The same change in timeless_metrics took its startup check
-from 24.6 s to 2.65 s on a 3.1 GB store (awksedgreep/timeless_metrics#19).
+from 24.6 s to 2.65 s on a 3.1 GB store (TimelessMetrics/timeless_metrics#19).
 
 ## 1.11.1 (2026-09-11)
 
@@ -38,7 +38,7 @@ traversal and telemetry metadata validation are likewise bounded.
 
 The dependency baseline moves to ex_openzl 0.4.18 and exqlite 0.40.0, including
 the current OpenTelemetry transport chain. CI and release validation now build
-against timeless-libsql v0.8.3.
+against timeless-sqlite v0.8.3.
 
 ## 1.11.0 (2026-08-11)
 
@@ -57,10 +57,10 @@ fills `index_size` from `index_bytes`, previously left at 0.
 format-agnostic `compressed_blocks`/`compressed_bytes` as the authoritative
 totals, mapped from `timeless_stats('traces')` along with `raw_bytes`,
 compression ratio, and compaction count — keys the extension exports as of
-timeless-libsql v0.6.1. `zstd_*`/`openzl_*` remain the legacy engine's
+timeless-sqlite v0.6.1. `zstd_*`/`openzl_*` remain the legacy engine's
 per-format breakdown and stay 0 on libSQL.
 
-Pairs with timeless-libsql v0.6.1, whose engines auto-optimize from the flush
+Pairs with timeless-sqlite v0.6.1, whose engines auto-optimize from the flush
 heartbeat: embedded stores now compress without any host scheduling. Before
 this pairing, a libSQL store embedded via this package accumulated raw blocks
 indefinitely. CI's extension pin also moves v0.5.0 → v0.6.1 (it was two
@@ -127,7 +127,7 @@ three months (~2026-11).
 ## 1.5.0 (2026-08-09)
 
 **Opt-in libSQL storage engine** (`config :timeless_traces, engine:
-:libsql`) — the port of the runtime to the timeless-libsql v0.5.0
+:libsql`) — the port of the runtime to the timeless-sqlite v0.5.0
 traces virtual table, replacing the deprecated Elixir block engine for
 hosts that opt in. One `traces.db` holds everything; embedded and
 external (Rust `timeless-traces-api`) modes share one on-disk format,
@@ -150,7 +150,7 @@ migrating data.
 
 ## 1.4.5 (2026-08-08)
 
-Validated against the released **timeless-libsql v0.5.0** and re-pinned
+Validated against the released **timeless-sqlite v0.5.0** and re-pinned
 the CI/release workflows to that tag (they previously built a pre-0.4.0
 development rev, 408 commits behind). The capability preflight —
 data ABI 1 + rich-span-v1 batches — passes unchanged, and the full
@@ -161,7 +161,7 @@ migration walk and cold-parity validation) is green against v0.5.0.
   WAL close even when the linked migration caller dies mid-run.
 - Note for migrated `traces.db` files: the migration's final `optimize`
   under a v0.5.0 extension writes current-generation blocks; readers of
-  that database need timeless-libsql ≥ 0.4.0 (the capability handshake
+  that database need timeless-sqlite ≥ 0.4.0 (the capability handshake
   line), as before. Span batches remain rich-span-v1, which v0.5.0
   continues to accept; rich-span-v2 fields (links, trace_state, flags,
   schema URLs, dropped counts) stay explicitly unsupported per the

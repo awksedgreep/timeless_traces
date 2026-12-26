@@ -9,8 +9,8 @@ defmodule TimelessTraces.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       description: "Embedded OpenTelemetry span storage and compression for Elixir applications.",
-      source_url: "https://github.com/awksedgreep/timeless_traces",
-      homepage_url: "https://github.com/awksedgreep/timeless_traces",
+      source_url: "https://github.com/TimelessMetrics/timeless_traces",
+      homepage_url: "https://github.com/TimelessMetrics/timeless_traces",
       test_ignore_filters: [&String.starts_with?(&1, "test/support/")],
       package: package(),
       docs: docs()
@@ -42,7 +42,7 @@ defmodule TimelessTraces.MixProject do
     [
       maintainers: ["Mark Cotner"],
       licenses: ["MIT"],
-      links: %{"GitHub" => "https://github.com/awksedgreep/timeless_traces"},
+      links: %{"GitHub" => "https://github.com/TimelessMetrics/timeless_traces"},
       files: ~w(lib .formatter.exs mix.exs README.md CHANGELOG.md LICENSE)
     ]
   end

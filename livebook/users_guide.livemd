@@ -5,7 +5,7 @@
 ```elixir
 Mix.install(
   [
-    {:timeless_traces, github: "awksedgreep/timeless_traces"},
+    {:timeless_traces, github: "TimelessMetrics/timeless_traces"},
     {:opentelemetry_api, "~> 1.4"},
     {:opentelemetry, "~> 1.5"}
   ],

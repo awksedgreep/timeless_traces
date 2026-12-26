@@ -16,7 +16,7 @@ defmodule TimelessTraces.LibsqlIdEncodingTest do
 
   @data_dir "test/tmp/libsql_id_encoding"
   @extension System.get_env("TIMELESS_EXT_PATH") ||
-               Path.expand("../../../timeless-libsql/target/release/libtimeless_ext.so", __DIR__)
+               Path.expand("../../../timeless-sqlite/target/release/libtimeless_ext.so", __DIR__)
 
   @trace_id "3154f7058d8c04fbe520b3e0c628ff85"
   @span_id "2aaeed47a5f48a0d"

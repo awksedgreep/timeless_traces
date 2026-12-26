@@ -53,7 +53,7 @@ defmodule TimelessTraces.Application do
     ] ++ hot_tail_child() ++ buffer_shards(data_dir) ++ http_child()
   end
 
-  # Opt-in libSQL engine: one in-process writer over the timeless-libsql
+  # Opt-in libSQL engine: one in-process writer over the timeless-sqlite
   # vtab. Subscriptions keep their Registry; the legacy buffer/index/
   # compactor/hot-tail pipeline does not start.
   defp libsql_children do

@@ -4,7 +4,7 @@ defmodule TimelessTraces.LibsqlHTTPTest do
   @data_dir "test/tmp/libsql_http_#{System.unique_integer([:positive])}"
   @port 31_500 + rem(System.unique_integer([:positive]), 400)
   @extension System.get_env("TIMELESS_EXT_PATH") ||
-               Path.expand("../../../timeless-libsql/target/release/libtimeless_ext.so", __DIR__)
+               Path.expand("../../../timeless-sqlite/target/release/libtimeless_ext.so", __DIR__)
 
   setup do
     Application.stop(:timeless_traces)
