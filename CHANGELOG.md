@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.4 (2026-12-26)
+
+- Point package metadata and repository links at the `TimelessMetrics`
+  organization. No runtime changes.
+
 ## 1.11.3 (2026-12-24)
 
 - Start the configured `TimelessTraces.HTTP` server under `engine: :libsql`
